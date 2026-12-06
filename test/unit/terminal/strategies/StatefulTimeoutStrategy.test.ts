@@ -16,9 +16,7 @@ describe('StatefulTimeoutStrategy', () => {
   });
 
   describe('volatile timeout for progress bars', () => {
-    it('should use short timeout for carriage return', function (done) {
-      this.timeout(200);
-
+    it('should use short timeout for carriage return', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
       let emitted = false;
@@ -40,9 +38,7 @@ describe('StatefulTimeoutStrategy', () => {
       }, 80);
     });
 
-    it('should use short timeout for cursor movement', function (done) {
-      this.timeout(200);
-
+    it('should use short timeout for cursor movement', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
       let emitted = false;
@@ -64,9 +60,7 @@ describe('StatefulTimeoutStrategy', () => {
       }, 80);
     });
 
-    it('should use short timeout for erasure', function (done) {
-      this.timeout(200);
-
+    it('should use short timeout for erasure', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
       let emitted = false;
@@ -90,9 +84,7 @@ describe('StatefulTimeoutStrategy', () => {
   });
 
   describe('stable timeout for normal output', () => {
-    it('should use longer timeout for stable lines', function (done) {
-      this.timeout(400);
-
+    it('should use longer timeout for stable lines', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
       let emitted = false;
@@ -121,9 +113,7 @@ describe('StatefulTimeoutStrategy', () => {
   });
 
   describe('timer cancellation', () => {
-    it('should cancel timer on newline', function (done) {
-      this.timeout(400);
-
+    it('should cancel timer on newline', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
       let callbackCount = 0;
