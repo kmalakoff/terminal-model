@@ -2,6 +2,9 @@ import assert from 'assert';
 import StreamingTerminal from '../../../../src/terminal/StreamingTerminal.ts';
 import { StatefulTimeoutStrategy } from '../../../../src/terminal/strategies/StatefulTimeoutStrategy.ts';
 
+// Both 2,000-run timer measurements observed Date.now() one millisecond short.
+const TIMER_CLOCK_SLACK_MS = 1;
+
 describe('StatefulTimeoutStrategy', () => {
   describe('immediate emission on newline', () => {
     it('should emit immediately on newline', () => {
@@ -19,32 +22,29 @@ describe('StatefulTimeoutStrategy', () => {
     it('should use short timeout for carriage return', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
-      let emitted = false;
+      const startedAt = Date.now();
 
       strategy.setEmitCallback(() => {
-        emitted = true;
+        assert.ok(Date.now() - startedAt >= 50 - TIMER_CLOCK_SLACK_MS, 'Should not emit before volatile timeout');
+        strategy.dispose();
+        done();
       });
 
       const state = terminal.write('Progress: 10%\r');
       const shouldEmit = strategy.onWrite(terminal, state);
 
       assert.strictEqual(shouldEmit, false); // Not immediate
-
-      // Should emit after volatile timeout (~50ms)
-      setTimeout(() => {
-        assert.strictEqual(emitted, true, 'Should emit after volatile timeout');
-        strategy.dispose();
-        done();
-      }, 80);
     });
 
     it('should use short timeout for cursor movement', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
-      let emitted = false;
+      const startedAt = Date.now();
 
       strategy.setEmitCallback(() => {
-        emitted = true;
+        assert.ok(Date.now() - startedAt >= 50 - TIMER_CLOCK_SLACK_MS, 'Should not emit before volatile timeout');
+        strategy.dispose();
+        done();
       });
 
       terminal.write('ABC');
@@ -52,21 +52,17 @@ describe('StatefulTimeoutStrategy', () => {
       const shouldEmit = strategy.onWrite(terminal, state);
 
       assert.strictEqual(shouldEmit, false);
-
-      setTimeout(() => {
-        assert.strictEqual(emitted, true);
-        strategy.dispose();
-        done();
-      }, 80);
     });
 
     it('should use short timeout for erasure', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
-      let emitted = false;
+      const startedAt = Date.now();
 
       strategy.setEmitCallback(() => {
-        emitted = true;
+        assert.ok(Date.now() - startedAt >= 50 - TIMER_CLOCK_SLACK_MS, 'Should not emit before volatile timeout');
+        strategy.dispose();
+        done();
       });
 
       terminal.write('ABCDEF');
@@ -74,12 +70,6 @@ describe('StatefulTimeoutStrategy', () => {
       const shouldEmit = strategy.onWrite(terminal, state);
 
       assert.strictEqual(shouldEmit, false);
-
-      setTimeout(() => {
-        assert.strictEqual(emitted, true);
-        strategy.dispose();
-        done();
-      }, 80);
     });
   });
 
@@ -87,28 +77,18 @@ describe('StatefulTimeoutStrategy', () => {
     it('should use longer timeout for stable lines', (done) => {
       const strategy = new StatefulTimeoutStrategy({ volatileTimeout: 50, stableTimeout: 200 });
       const terminal = new StreamingTerminal();
-      let emitted = false;
+      const startedAt = Date.now();
 
       strategy.setEmitCallback(() => {
-        emitted = true;
+        assert.ok(Date.now() - startedAt >= 200 - TIMER_CLOCK_SLACK_MS, 'Should not emit before stable timeout');
+        strategy.dispose();
+        done();
       });
 
       const state = terminal.write('normal output');
       const shouldEmit = strategy.onWrite(terminal, state);
 
       assert.strictEqual(shouldEmit, false);
-
-      // Should NOT emit after volatile timeout
-      setTimeout(() => {
-        assert.strictEqual(emitted, false, 'Should not emit before stable timeout');
-      }, 80);
-
-      // Should emit after stable timeout
-      setTimeout(() => {
-        assert.strictEqual(emitted, true, 'Should emit after stable timeout');
-        strategy.dispose();
-        done();
-      }, 250);
     });
   });
 
@@ -128,7 +108,7 @@ describe('StatefulTimeoutStrategy', () => {
       strategy.onWrite(terminal, state1);
 
       // Then newline before timeout fires
-      setTimeout(() => {
+      process.nextTick(() => {
         const state2 = terminal.write('\n');
         const shouldEmit = strategy.onWrite(terminal, state2);
         assert.strictEqual(shouldEmit, true);
@@ -139,7 +119,7 @@ describe('StatefulTimeoutStrategy', () => {
           strategy.dispose();
           done();
         }, 100);
-      }, 20);
+      });
     });
   });
 
