@@ -1,6 +1,6 @@
 {
   "name": "terminal-model",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Terminal emulation for streaming ANSI output with proper whitespace preservation",
   "keywords": [
     "terminal",
