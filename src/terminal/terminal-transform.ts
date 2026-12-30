@@ -1,7 +1,7 @@
 import { Transform } from '../compat.ts';
-import StreamingTerminal from './StreamingTerminal.ts';
-import { ImmediateStrategy } from './strategies/ImmediateStrategy.ts';
-import type { LineEmissionStrategy } from './strategies/LineEmissionStrategy.ts';
+import { ImmediateStrategy } from './strategies/immediate-strategy.ts';
+import type { LineEmissionStrategy } from './strategies/line-emission-strategy.ts';
+import StreamingTerminal from './streaming-terminal.ts';
 
 /**
  * Transform stream that wraps StreamingTerminal with emission strategies

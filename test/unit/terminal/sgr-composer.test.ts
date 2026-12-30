@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { SgrComposer } from '../../../src/terminal/SgrComposer.ts';
+import { SgrComposer } from '../../../src/terminal/sgr-composer.ts';
 
 describe('SgrComposer', () => {
   describe('parse', () => {

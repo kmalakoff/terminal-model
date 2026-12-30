@@ -1,6 +1,6 @@
 import assert from 'assert';
-import StreamingTerminal from '../../../../src/terminal/StreamingTerminal.ts';
-import { StatefulTimeoutStrategy } from '../../../../src/terminal/strategies/StatefulTimeoutStrategy.ts';
+import { StatefulTimeoutStrategy } from '../../../../src/terminal/strategies/stateful-timeout-strategy.ts';
+import StreamingTerminal from '../../../../src/terminal/streaming-terminal.ts';
 
 // Both 2,000-run timer measurements observed Date.now() one millisecond short.
 const TIMER_CLOCK_SLACK_MS = 1;

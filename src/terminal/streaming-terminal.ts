@@ -1,7 +1,7 @@
-import { AnsiParser } from './ansi/AnsiParser.ts';
-import { CsiHandler } from './ansi/CsiHandler.ts';
+import { AnsiParser } from './ansi/ansi-parser.ts';
+import { CsiHandler } from './ansi/csi-handler.ts';
 import type { Cell, SgrAttributes } from './ansi/types.ts';
-import { SgrComposer } from './SgrComposer.ts';
+import { SgrComposer } from './sgr-composer.ts';
 
 /**
  * Terminal state information returned after each write

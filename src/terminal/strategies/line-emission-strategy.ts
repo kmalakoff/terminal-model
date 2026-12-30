@@ -1,5 +1,5 @@
-import type StreamingTerminal from '../StreamingTerminal.ts';
-import type { TerminalState } from '../StreamingTerminal.ts';
+import type StreamingTerminal from '../streaming-terminal.ts';
+import type { TerminalState } from '../streaming-terminal.ts';
 
 /**
  * Callback for emitting lines asynchronously

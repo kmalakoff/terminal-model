@@ -1,6 +1,6 @@
-import type StreamingTerminal from '../StreamingTerminal.ts';
-import type { TerminalState } from '../StreamingTerminal.ts';
-import type { EmitCallback, LineEmissionStrategy } from './LineEmissionStrategy.ts';
+import type StreamingTerminal from '../streaming-terminal.ts';
+import type { TerminalState } from '../streaming-terminal.ts';
+import type { EmitCallback, LineEmissionStrategy } from './line-emission-strategy.ts';
 
 /**
  * Timeout-based emission strategy

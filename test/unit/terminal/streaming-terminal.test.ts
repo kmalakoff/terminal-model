@@ -1,5 +1,5 @@
 import assert from 'assert';
-import StreamingTerminal from '../../../src/terminal/StreamingTerminal.ts';
+import StreamingTerminal from '../../../src/terminal/streaming-terminal.ts';
 
 describe('StreamingTerminal', () => {
   describe('basic functionality', () => {
